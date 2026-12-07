@@ -1,8 +1,8 @@
 /*NIVEL DIFÍCIL
-Ejercicio 705: Sistema avanzado de Sistema de distribución logística
-Una institución requiere implementar un sistema integral para administrar entregas de diferentes repartidores. El propósito es evaluar el cumplimiento de entregas, incorporando un módulo de identificación de valores repetidos.
-El programa debe administrar múltiples grupos organizados en grupos de 40 registros. Cada grupo tendrá registros individuales y deberá almacenar información correspondiente a entregas realizadas, expresada en paquetes.
-Los valores permitidos estarán comprendidos entre 0 y 500. Se deben validar todos los datos de entrada y controlar los errores sin perder la información previamente procesada.
+Ejercicio 704: Sistema avanzado de Administración de una academia
+Una institución requiere implementar un sistema integral para administrar evaluaciones de diferentes participantes. El propósito es medir el progreso de aprendizaje, incorporando un módulo de identificación de valores repetidos.
+El programa debe administrar múltiples grupos organizados en grupos de 40 registros. Cada grupo tendrá registros individuales y deberá almacenar información correspondiente a nivel alcanzado, expresada en puntos.
+Los valores permitidos estarán comprendidos entre 0 y 100. Se deben validar todos los datos de entrada y controlar los errores sin perder la información previamente procesada.
 Diseñe un sistema de clasificación mediante condicionales simples, dobles y múltiples. Las condiciones deberán estar anidadas para determinar diferentes categorías dependiendo del resultado obtenido, el grupo al que pertenece el registro y las condiciones de operación.
 Utilice ciclos Para para recorrer todos los grupos y sus registros. Implemente un ciclo Mientras para controlar el ingreso y la validación de datos, así como un ciclo Hacer-Mientras para administrar el menú interactivo y permitir repetir operaciones hasta que el usuario decida finalizar.
 Incorpore ciclos repetitivos anidados para procesar simultáneamente los grupos y sus respectivos registros. El programa deberá detectar valores extremos, comparar resultados entre grupos, calcular acumuladores independientes, identificar registros que cumplen condiciones especiales y generar estadísticas parciales.
@@ -24,16 +24,15 @@ El sistema deberá permitir consultar nuevamente los resultados, realizar otra e
     • Organiza el código en funciones o procedimientos para separar validación, clasificación, procesamiento y generación de reportes.
     • Verifica que los ciclos tengan condiciones de terminación claras y que no existan iteraciones infinitas. */
 
-
 import java.util.Scanner;
 
-public class Ej_705 {
+public class Ej_704 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int opcion = 0;
         int procesado = 0;
-        int repartidores = 0;
-        int entregas = 0;
+        int participantes = 0;
+        int nivel = 0;
         int anterior = -1;
         int categoria = 0;
         int total = 0;
@@ -42,24 +41,24 @@ public class Ej_705 {
         int repetidos = 0;
         int extremos = 0;
         int mayor = 0;
-        int menor = 501;
-        int bajos = 0;
-        int medios = 0;
-        int altos = 0;
-        int muyAltos = 0;
-        int totalRepartidor = 0;
-        int mayorRepartidor = 0;
-        int menorRepartidor = 501;
-        int repetidosRepartidor = 0;
-        int sobreMitadRepartidor = 0;
-        float promedio = 0;
-        float promedioRepartidor = 0;
-        float promedioAnterior = 0;
-        float mayorPromedio = 0;
-        float menorPromedio = 501;
+        int menor = 101;
+        int iniciales = 0;
+        int basicos = 0;
+        int intermedios = 0;
+        int avanzados = 0;
+        int totalParticipante = 0;
+        int mayorParticipante = 0;
+        int menorParticipante = 101;
+        int repetidosParticipante = 0;
+        int sobreMitadParticipante = 0;
+        float promedio = 0.0f;
+        float promedioParticipante = 0.0f;
+        float promedioAnterior = 0.0f;
+        float mayorPromedio = 0.0f;
+        float menorPromedio = 101.0f;
         int grupoMayor = 0;
         int grupoMenor = 0;
-        float porcentaje = 0;
+        float porcentaje = 0.0f;
 
         do {
             System.out.println("MENÚ PRINCIPAL");
@@ -77,60 +76,60 @@ public class Ej_705 {
                     repetidos = 0;
                     extremos = 0;
                     mayor = 0;
-                    menor = 501;
-                    bajos = 0;
-                    medios = 0;
-                    altos = 0;
-                    muyAltos = 0;
+                    menor = 101;
+                    iniciales = 0;
+                    basicos = 0;
+                    intermedios = 0;
+                    avanzados = 0;
                     promedioAnterior = 0;
                     mayorPromedio = 0;
-                    menorPromedio = 501;
+                    menorPromedio = 101;
                     grupoMayor = 0;
                     grupoMenor = 0;
 
-                    System.out.println("Ingrese el número de repartidores");
-                    repartidores = sc.nextInt();
-                    while (repartidores <= 0) {
+                    System.out.println("Ingrese el número de participantes");
+                    participantes = sc.nextInt();
+                    while (participantes <= 0) {
                         System.out.println("Número inválido, ingrese de nuevo");
-                        repartidores = sc.nextInt();
+                        participantes = sc.nextInt();
                     }
 
-                    for (int r = 1; r <= repartidores; r++) {
-                        totalRepartidor = 0;
-                        mayorRepartidor = 0;
-                        menorRepartidor = 501;
-                        repetidosRepartidor = 0;
-                        sobreMitadRepartidor = 0;
+                    for (int p = 1; p <= participantes; p++) {
+                        totalParticipante = 0;
+                        mayorParticipante = 0;
+                        menorParticipante = 101;
+                        repetidosParticipante = 0;
+                        sobreMitadParticipante = 0;
                         anterior = -1;
-                        System.out.println("Repartidor " + r);
+                        System.out.println("Participante " + p);
 
                         for (int i = 1; i <= 5; i++) {
-                            System.out.println("Ingrese registro " + i + " (paquetes)");
-                            entregas = sc.nextInt();
-                            while (entregas < 0 || entregas > 500) {
-                                System.out.println("Dato inválido, debe estar entre 0 y 500");
+                            System.out.println("Ingrese registro " + i + " (puntos)");
+                            nivel = sc.nextInt();
+                            while (nivel < 0 || nivel > 100) {
+                                System.out.println("Dato inválido, debe estar entre 0 y 100");
                                 rechazados++;
                                 System.out.println("Ingrese registro " + i + " nuevamente");
-                                entregas = sc.nextInt();
+                                nivel = sc.nextInt();
                             }
                             validos++;
 
-                            if (entregas == anterior) {
+                            if (nivel == anterior) {
                                 System.out.println("Valor repetido");
                                 repetidos++;
-                                repetidosRepartidor++;
+                                repetidosParticipante++;
                             }
 
-                            if (entregas == 0 || entregas == 500) {
+                            if (nivel == 0 || nivel == 100) {
                                 System.out.println("Valor extremo");
                                 extremos++;
                             }
 
-                            if (entregas <= 125) {
+                            if (nivel <= 25) {
                                 categoria = 1;
-                            } else if (entregas <= 250) {
+                            } else if (nivel <= 50) {
                                 categoria = 2;
-                            } else if (entregas <= 375) {
+                            } else if (nivel <= 75) {
                                 categoria = 3;
                             } else {
                                 categoria = 4;
@@ -138,84 +137,84 @@ public class Ej_705 {
 
                             switch (categoria) {
                                 case 1:
-                                    System.out.println("Cumplimiento: Bajo");
-                                    bajos++;
+                                    System.out.println("Nivel: Inicial");
+                                    iniciales++;
                                     break;
                                 case 2:
-                                    System.out.println("Cumplimiento: Medio");
-                                    medios++;
+                                    System.out.println("Nivel: Básico");
+                                    basicos++;
                                     break;
                                 case 3:
-                                    System.out.println("Cumplimiento: Alto");
-                                    altos++;
+                                    System.out.println("Nivel: Intermedio");
+                                    intermedios++;
                                     break;
                                 case 4:
-                                    muyAltos++;
-                                    if (entregas > 450) {
-                                        System.out.println("Cumplimiento: Muy alto - META SUPERADA");
+                                    avanzados++;
+                                    if (nivel > 90) {
+                                        System.out.println("Nivel: Avanzado - SOBRESALIENTE");
                                     } else {
-                                        System.out.println("Cumplimiento: Muy alto");
+                                        System.out.println("Nivel: Avanzado");
                                     }
                                     break;
                             }
 
-                            if (entregas >= 250) {
-                                System.out.println("Cumple la meta");
-                                sobreMitadRepartidor++;
-                                if (r > 1 && entregas > promedioAnterior) {
+                            if (nivel >= 70) {
+                                System.out.println("Aprobado");
+                                sobreMitadParticipante++;
+                                if (p > 1 && nivel > promedioAnterior) {
                                     System.out.println("Supera el promedio del grupo anterior");
                                 }
                             } else {
-                                System.out.println("No cumple la meta");
+                                System.out.println("Reprobado");
                             }
 
-                            totalRepartidor = totalRepartidor + entregas;
-                            total = total + entregas;
+                            totalParticipante = totalParticipante + nivel;
+                            total = total + nivel;
 
-                            if (entregas > mayorRepartidor) {
-                                mayorRepartidor = entregas;
+                            if (nivel > mayorParticipante) {
+                                mayorParticipante = nivel;
                             }
-                            if (entregas < menorRepartidor) {
-                                menorRepartidor = entregas;
+                            if (nivel < menorParticipante) {
+                                menorParticipante = nivel;
                             }
-                            if (entregas > mayor) {
-                                mayor = entregas;
+                            if (nivel > mayor) {
+                                mayor = nivel;
                             }
-                            if (entregas < menor) {
-                                menor = entregas;
+                            if (nivel < menor) {
+                                menor = nivel;
                             }
 
-                            anterior = entregas;
+                            anterior = nivel;
                         }
 
-                        promedioRepartidor = totalRepartidor / 5f;
-                        porcentaje = sobreMitadRepartidor * 100f / 5;
-                        System.out.println("Resultados del repartidor " + r);
-                        System.out.println("Total: " + totalRepartidor + " paquetes");
-                        System.out.println("Promedio: " + promedioRepartidor + " paquetes");
-                        System.out.println("Mayor: " + mayorRepartidor + " paquetes");
-                        System.out.println("Menor: " + menorRepartidor + " paquetes");
-                        System.out.println("Valores repetidos: " + repetidosRepartidor);
-                        System.out.println("Sobre la mitad: " + sobreMitadRepartidor + " (" + porcentaje + " %)");
+                        promedioParticipante = totalParticipante / 5f;
+                        porcentaje = sobreMitadParticipante * 100f / 5;
+                        System.out.println("Resultados del participante " + p);
+                        System.out.println("Total: " + totalParticipante + " puntos");
+                        System.out.println("Promedio: " + promedioParticipante + " puntos");
+                        System.out.println("Mayor: " + mayorParticipante + " puntos");
+                        System.out.println("Menor: " + menorParticipante + " puntos");
+                        System.out.println("Valores repetidos: " + repetidosParticipante);
+                        System.out.println("Sobre la mitad: " + sobreMitadParticipante + " (" + porcentaje + " %)");
 
-                        if (r > 1) {
-                            if (promedioRepartidor > promedioAnterior) {
+                        if (p > 1) {
+                            if (promedioParticipante > promedioAnterior) {
                                 System.out.println("Promedio mayor que el grupo anterior");
-                            } else if (promedioRepartidor < promedioAnterior) {
+                            } else if (promedioParticipante < promedioAnterior) {
                                 System.out.println("Promedio menor que el grupo anterior");
                             } else {
                                 System.out.println("Promedio igual al grupo anterior");
                             }
                         }
-                        if (promedioRepartidor > mayorPromedio) {
-                            mayorPromedio = promedioRepartidor;
-                            grupoMayor = r;
+                        if (promedioParticipante > mayorPromedio) {
+                            mayorPromedio = promedioParticipante;
+                            grupoMayor = p;
                         }
-                        if (promedioRepartidor < menorPromedio) {
-                            menorPromedio = promedioRepartidor;
-                            grupoMenor = r;
+                        if (promedioParticipante < menorPromedio) {
+                            menorPromedio = promedioParticipante;
+                            grupoMenor = p;
                         }
-                        promedioAnterior = promedioRepartidor;
+                        promedioAnterior = promedioParticipante;
                     }
                     procesado = 1;
                     break;
@@ -234,39 +233,39 @@ public class Ej_705 {
 
             if ((opcion == 1 || opcion == 2) && procesado == 1) {
                 System.out.println(" INFORME GENERAL ");
-                System.out.println("Grupos procesados: " + repartidores);
-                System.out.println("Total procesado: " + total + " paquetes");
+                System.out.println("Grupos procesados: " + participantes);
+                System.out.println("Total procesado: " + total + " puntos");
                 System.out.println("Registros válidos: " + validos);
                 System.out.println("Registros rechazados: " + rechazados);
                 if (validos > 0) {
                     promedio = total / (float) validos;
                     porcentaje = rechazados * 100f / (validos + rechazados);
                     System.out.println("Porcentaje de rechazados: " + porcentaje + " %");
-                    System.out.println("Promedio: " + promedio + " paquetes");
-                    System.out.println("Mayor valor: " + mayor + " paquetes");
-                    System.out.println("Menor valor: " + menor + " paquetes");
+                    System.out.println("Promedio: " + promedio + " puntos");
+                    System.out.println("Mayor valor: " + mayor + " puntos");
+                    System.out.println("Menor valor: " + menor + " puntos");
                     System.out.println("Valores repetidos: " + repetidos);
                     System.out.println("Valores extremos: " + extremos);
-                    porcentaje = bajos * 100f / validos;
-                    System.out.println("Bajos: " + bajos + " (" + porcentaje + " %)");
-                    porcentaje = medios * 100f / validos;
-                    System.out.println("Medios: " + medios + " (" + porcentaje + " %)");
-                    porcentaje = altos * 100f / validos;
-                    System.out.println("Altos: " + altos + " (" + porcentaje + " %)");
-                    porcentaje = muyAltos * 100f / validos;
-                    System.out.println("Muy altos: " + muyAltos + " (" + porcentaje + " %)");
-                    if (promedio <= 125) {
-                        System.out.println("Clasificación final: Bajo");
-                    } else if (promedio <= 250) {
-                        System.out.println("Clasificación final: Medio");
-                    } else if (promedio <= 375) {
-                        System.out.println("Clasificación final: Alto");
+                    porcentaje = iniciales * 100f / validos;
+                    System.out.println("Iniciales: " + iniciales + " (" + porcentaje + " %)");
+                    porcentaje = basicos * 100f / validos;
+                    System.out.println("Básicos: " + basicos + " (" + porcentaje + " %)");
+                    porcentaje = intermedios * 100f / validos;
+                    System.out.println("Intermedios: " + intermedios + " (" + porcentaje + " %)");
+                    porcentaje = avanzados * 100f / validos;
+                    System.out.println("Avanzados: " + avanzados + " (" + porcentaje + " %)");
+                    if (promedio <= 25) {
+                        System.out.println("Clasificación final: Inicial");
+                    } else if (promedio <= 50) {
+                        System.out.println("Clasificación final: Básico");
+                    } else if (promedio <= 75) {
+                        System.out.println("Clasificación final: Intermedio");
                     } else {
-                        System.out.println("Clasificación final: Muy alto");
+                        System.out.println("Clasificación final: Avanzado");
                     }
-                    System.out.println("Grupo con mayor promedio: Repartidor " + grupoMayor + " (" + mayorPromedio + " paquetes)");
-                    System.out.println("Grupo con menor promedio: Repartidor " + grupoMenor + " (" + menorPromedio + " paquetes)");
-                    System.out.println("Diferencia entre grupos: " + (mayorPromedio - menorPromedio) + " paquetes");
+                    System.out.println("Grupo con mayor promedio: Participante " + grupoMayor + " (" + mayorPromedio + " puntos)");
+                    System.out.println("Grupo con menor promedio: Participante " + grupoMenor + " (" + menorPromedio + " puntos)");
+                    System.out.println("Diferencia entre grupos: " + (mayorPromedio - menorPromedio) + " puntos");
                 } else {
                     System.out.println("No hay registros válidos para calcular resultados");
                 }

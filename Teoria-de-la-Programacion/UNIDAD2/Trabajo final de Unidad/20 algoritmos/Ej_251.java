@@ -43,8 +43,8 @@ public class Ej_251 {
             int totalHuesped = 0;
             int mayorHuesped = 1;
             int menorHuesped = 31;
-            double promedio = 0;
-            double promedioHuesped = 0;
+            float promedio = 0.0f;
+            float promedioHuesped = 0.0f;
             System.out.println("Ingrese el número de huéspedes");
             huespedes = sc.nextInt();
             while (huespedes <= 0) {
@@ -123,14 +123,14 @@ public class Ej_251 {
                     }
                     anterior = noches;
                 }
-                promedioHuesped = totalHuesped / 5.0;
+                promedioHuesped = totalHuesped / 5f;
                 System.out.println("Resultados del huésped " + h);
                 System.out.println("Total: " + totalHuesped + " noches");
                 System.out.println("Promedio: " + promedioHuesped + " noches");
                 System.out.println("Mayor: " + mayorHuesped + " noches");
                 System.out.println("Menor: " + menorHuesped + " noches");
             }
-            promedio = (double) total / validos;
+            promedio = (float) total / validos;
             System.out.println(" INFORME GENERAL ");
             System.out.println("Total procesado: " + total + " noches");
             System.out.println("Registros válidos: " + validos);

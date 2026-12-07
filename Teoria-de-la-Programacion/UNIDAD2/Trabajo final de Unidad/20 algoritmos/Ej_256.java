@@ -1,8 +1,8 @@
 /*NIVEL MEDIO
-Ejercicio 257: Control de ventas comerciales
-Una organización necesita desarrollar un sistema para administrar ventas, pertenecientes a diferentes vendedores. El programa debe analizar el rendimiento comercial y realizar la siguiente actividad: evaluación de metas.
-El sistema deberá solicitar la cantidad de vendedores que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a total vendido, expresado en dólares.
-El algoritmo debe validar que los datos ingresados se encuentren entre 100 y 5000. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
+Ejercicio 256: Sistema de calificaciones académicas
+Una organización necesita desarrollar un sistema para administrar calificaciones, pertenecientes a diferentes estudiantes. El programa debe evaluar el rendimiento académico y realizar la siguiente actividad: evaluación de metas.
+El sistema deberá solicitar la cantidad de estudiantes que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a promedio, expresado en puntos.
+El algoritmo debe validar que los datos ingresados se encuentren entre 0 y 100. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
 Para cada registro, determine su clasificación utilizando condiciones simples, dobles y múltiples. Además, incorpore decisiones anidadas que permitan distinguir diferentes situaciones según los valores registrados.
 Utilice un ciclo Para para procesar los registros principales, un Mientras para controlar los datos válidos y un Hacer-Mientras para permitir que el usuario repita una operación cuando sea necesario.
 Implemente ciclos anidados para procesar los registros agrupados y obtener resultados parciales y generales. Al finalizar, presente un informe que incluya el total procesado, cantidad de registros válidos, cantidad de registros rechazados, promedio, mayor valor, menor valor y clasificación final.
@@ -20,68 +20,68 @@ Implemente ciclos anidados para procesar los registros agrupados y obtener resul
 
 import java.util.Scanner;
 
-public class Ej_257 {
+public class Ej_256 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int O = 1;
 
         while (O == 1) {
-            int vendedores = 0;
-            float venta = 0;
+            int estudiantes = 0;
+            float calificacion = 0.0f;
             int categoria = 0;
-            float total = 0;
+            float total = 0.0f;
             int validos = 0;
             int rechazados = 0;
             int metas = 0;
             int noMetas = 0;
-            float mayor = 100;
-            float menor = 5001;
-            int bajas = 0;
+            float mayor = 0.0f;
+            float menor = 101.0f;
+            int insuficientes = 0;
             int regulares = 0;
-            int buenas = 0;
+            int buenos = 0;
             int excelentes = 0;
-            float totalVendedor = 0;
-            float mayorVendedor = 100;
-            float menorVendedor = 5001;
-            int metasVendedor = 0;
-            float promedio = 0;
-            float promedioVendedor = 0;
-            float cumplimiento = 0;
+            float totalEstudiante = 0.0f;
+            float mayorEstudiante = 0.0f;
+            float menorEstudiante = 101.0f;
+            int metasEstudiante = 0;
+            float promedio = 0.0f;
+            float promedioEstudiante = 0.0f;
+            float cumplimiento = 0.0f;
 
-            System.out.println("Ingrese el número de vendedores");
-            vendedores = sc.nextInt();
-            while (vendedores <= 0) {
+            System.out.println("Ingrese el número de estudiantes");
+            estudiantes = sc.nextInt();
+            while (estudiantes <= 0) {
                 System.out.println("Número inválido, ingrese de nuevo");
-                vendedores = sc.nextInt();
+                estudiantes = sc.nextInt();
             }
 
-            for (int v = 1; v <= vendedores; v++) {
-                totalVendedor = 0;
-                mayorVendedor = 100;
-                menorVendedor = 5001;
-                metasVendedor = 0;
-                System.out.println("Vendedor " + v);
+            for (int e = 1; e <= estudiantes; e++) {
+                totalEstudiante = 0;
+                mayorEstudiante = 0;
+                menorEstudiante = 101;
+                metasEstudiante = 0;
+                System.out.println("Estudiante " + e);
 
                 for (int i = 1; i <= 5; i++) {
-                    System.out.println("Ingrese registro " + i + " (dólares)");
-                    venta = sc.nextFloat();
-                    while (venta < 100 || venta > 5000) {
-                        System.out.println("Dato inválido, debe estar entre 100 y 5000");
+                    System.out.println("Ingrese registro " + i + " (puntos)");
+                    calificacion = sc.nextFloat();
+                    while (calificacion < 0 || calificacion > 100) {
+                        System.out.println("Dato inválido, debe estar entre 0 y 100");
                         rechazados++;
                         System.out.println("Ingrese registro " + i + " nuevamente");
-                        venta = sc.nextFloat();
+                        calificacion = sc.nextFloat();
                     }
                     validos++;
 
-                    if (venta < 500) {
-                        System.out.println("Alerta: venta muy baja");
+                    if (calificacion < 40) {
+                        System.out.println("Alerta: rendimiento crítico");
                     }
 
-                    if (venta <= 1000) {
+                    if (calificacion <= 50) {
                         categoria = 1;
-                    } else if (venta <= 2500) {
+                    } else if (calificacion <= 70) {
                         categoria = 2;
-                    } else if (venta <= 4000) {
+                    } else if (calificacion <= 85) {
                         categoria = 3;
                     } else {
                         categoria = 4;
@@ -89,86 +89,86 @@ public class Ej_257 {
 
                     switch (categoria) {
                         case 1:
-                            System.out.println("Venta: Baja");
-                            bajas++;
+                            System.out.println("Rendimiento: Insuficiente");
+                            insuficientes++;
                             break;
                         case 2:
-                            System.out.println("Venta: Regular");
+                            System.out.println("Rendimiento: Regular");
                             regulares++;
                             break;
                         case 3:
-                            System.out.println("Venta: Buena");
-                            buenas++;
+                            System.out.println("Rendimiento: Bueno");
+                            buenos++;
                             break;
                         case 4:
                             excelentes++;
-                            if (venta > 4500) {
-                                System.out.println("Venta: Excelente - VENDEDOR ESTRELLA");
+                            if (calificacion > 95) {
+                                System.out.println("Rendimiento: Excelente - SOBRESALIENTE");
                             } else {
-                                System.out.println("Venta: Excelente");
+                                System.out.println("Rendimiento: Excelente");
                             }
                             break;
                     }
 
-                    if (venta >= 2500) {
+                    if (calificacion >= 70) {
                         System.out.println("Meta alcanzada");
                         metas++;
-                        metasVendedor++;
+                        metasEstudiante++;
                     } else {
                         System.out.println("Meta no alcanzada");
                         noMetas++;
                     }
 
-                    totalVendedor = totalVendedor + venta;
-                    total = total + venta;
+                    totalEstudiante = totalEstudiante + calificacion;
+                    total = total + calificacion;
 
-                    if (venta > mayorVendedor) {
-                        mayorVendedor = venta;
+                    if (calificacion > mayorEstudiante) {
+                        mayorEstudiante = calificacion;
                     }
-                    if (venta < menorVendedor) {
-                        menorVendedor = venta;
+                    if (calificacion < menorEstudiante) {
+                        menorEstudiante = calificacion;
                     }
-                    if (venta > mayor) {
-                        mayor = venta;
+                    if (calificacion > mayor) {
+                        mayor = calificacion;
                     }
-                    if (venta < menor) {
-                        menor = venta;
+                    if (calificacion < menor) {
+                        menor = calificacion;
                     }
                 }
 
-                promedioVendedor = totalVendedor / 5;
-                System.out.println("Resultados del vendedor " + v);
-                System.out.println("Total: " + totalVendedor + " dólares");
-                System.out.println("Promedio: " + promedioVendedor + " dólares");
-                System.out.println("Mayor: " + mayorVendedor + " dólares");
-                System.out.println("Menor: " + menorVendedor + " dólares");
-                System.out.println("Metas alcanzadas: " + metasVendedor + " de 5");
+                promedioEstudiante = totalEstudiante / 5;
+                System.out.println("Resultados del estudiante " + e);
+                System.out.println("Total: " + totalEstudiante + " puntos");
+                System.out.println("Promedio: " + promedioEstudiante + " puntos");
+                System.out.println("Mayor: " + mayorEstudiante + " puntos");
+                System.out.println("Menor: " + menorEstudiante + " puntos");
+                System.out.println("Metas alcanzadas: " + metasEstudiante + " de 5");
             }
 
             promedio = total / validos;
             cumplimiento = metas * 100f / validos;
 
             System.out.println(" INFORME GENERAL ");
-            System.out.println("Total procesado: " + total + " dólares");
+            System.out.println("Total procesado: " + total + " puntos");
             System.out.println("Registros válidos: " + validos);
             System.out.println("Registros rechazados: " + rechazados);
-            System.out.println("Promedio: " + promedio + " dólares");
-            System.out.println("Mayor valor: " + mayor + " dólares");
-            System.out.println("Menor valor: " + menor + " dólares");
+            System.out.println("Promedio: " + promedio + " puntos");
+            System.out.println("Mayor valor: " + mayor + " puntos");
+            System.out.println("Menor valor: " + menor + " puntos");
             System.out.println("Metas alcanzadas: " + metas);
             System.out.println("Metas no alcanzadas: " + noMetas);
             System.out.println("Cumplimiento de metas: " + cumplimiento + " %");
-            System.out.println("Bajas: " + bajas);
+            System.out.println("Insuficientes: " + insuficientes);
             System.out.println("Regulares: " + regulares);
-            System.out.println("Buenas: " + buenas);
+            System.out.println("Buenos: " + buenos);
             System.out.println("Excelentes: " + excelentes);
 
-            if (promedio <= 1000) {
-                System.out.println("Clasificación final: Baja");
-            } else if (promedio <= 2500) {
+            if (promedio <= 50) {
+                System.out.println("Clasificación final: Insuficiente");
+            } else if (promedio <= 70) {
                 System.out.println("Clasificación final: Regular");
-            } else if (promedio <= 4000) {
-                System.out.println("Clasificación final: Buena");
+            } else if (promedio <= 85) {
+                System.out.println("Clasificación final: Bueno");
             } else {
                 System.out.println("Clasificación final: Excelente");
             }

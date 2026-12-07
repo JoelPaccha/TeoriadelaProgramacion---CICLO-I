@@ -43,8 +43,8 @@ public class Ej_254 {
             int totalParticipante = 0;
             int mayorParticipante = 0;
             int menorParticipante = 101;
-            double promedio = 0;
-            double promedioParticipante = 0;
+            float promedio = 0.0f;
+            float promedioParticipante = 0.0f;
             System.out.println("Ingrese el número de participantes");
             participantes = sc.nextInt();
             while (participantes <= 0) {
@@ -123,14 +123,14 @@ public class Ej_254 {
                     }
                     anterior = nivel;
                 }
-                promedioParticipante = totalParticipante / 5.0;
+                promedioParticipante = totalParticipante / 5f;
                 System.out.println("Resultados del participante " + p);
                 System.out.println("Total: " + totalParticipante + " puntos");
                 System.out.println("Promedio: " + promedioParticipante + " puntos");
                 System.out.println("Mayor: " + mayorParticipante + " puntos");
                 System.out.println("Menor: " + menorParticipante + " puntos");
             }
-            promedio = (double) total / validos;
+            promedio = (float) total / validos;
             System.out.println(" INFORME GENERAL ");
             System.out.println("Total procesado: " + total + " puntos");
             System.out.println("Registros válidos: " + validos);

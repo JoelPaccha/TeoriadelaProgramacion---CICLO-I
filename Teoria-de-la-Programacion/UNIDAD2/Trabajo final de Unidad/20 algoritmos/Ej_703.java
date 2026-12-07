@@ -24,7 +24,6 @@ El sistema deberá permitir consultar nuevamente los resultados, realizar otra e
     • Organiza el código en funciones o procedimientos para separar validación, clasificación, procesamiento y generación de reportes.
     • Verifica que los ciclos tengan condiciones de terminación claras y que no existan iteraciones infinitas. */
 
-
 import java.util.Scanner;
 
 public class Ej_703 {
@@ -33,36 +32,36 @@ public class Ej_703 {
         int opcion = 0;
         int procesado = 0;
         int facturas = 0;
-        float importe = 0;
-        float anterior = 0;
+        float importe = 0.0f;
+        float anterior = 0.0f;
         int categoria = 0;
-        float total = 0;
+        float total = 0.0f;
         int validos = 0;
         int rechazados = 0;
         int repetidos = 0;
         int extremos = 0;
-        float mayor = 1;
-        float menor = 10001;
+        float mayor = 1.0f;
+        float menor = 10001.0f;
         int pequenos = 0;
         int medianos = 0;
         int grandes = 0;
         int muyGrandes = 0;
-        float totalFactura = 0;
-        float mayorFactura = 1;
-        float menorFactura = 10001;
+        float totalFactura = 0.0f;
+        float mayorFactura = 1.0f;
+        float menorFactura = 10001.0f;
         int repetidosFactura = 0;
         int sobreMitadFactura = 0;
-        float iva = 0;
-        float ivaFactura = 0;
-        float ivaTotal = 0;
-        float promedio = 0;
-        float promedioFactura = 0;
-        float promedioAnterior = 0;
-        float mayorPromedio = 0;
-        float menorPromedio = 10001;
+        float iva = 0.0f;
+        float ivaFactura = 0.0f;
+        float ivaTotal = 0.0f;
+        float promedio = 0.0f;
+        float promedioFactura = 0.0f;
+        float promedioAnterior = 0.0f;
+        float mayorPromedio = 0.0f;
+        float menorPromedio = 10001.0f;
         int grupoMayor = 0;
         int grupoMenor = 0;
-        float porcentaje = 0;
+        float porcentaje = 0.0f;
 
         do {
             System.out.println("MENÚ PRINCIPAL");

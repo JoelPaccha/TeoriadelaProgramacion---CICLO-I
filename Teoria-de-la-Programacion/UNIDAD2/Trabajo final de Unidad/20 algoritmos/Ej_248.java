@@ -43,8 +43,8 @@ public class Ej_248 {
             int totalMedidor = 0;
             int mayorMedidor = 0;
             int menorMedidor = 1001;
-            double promedio = 0;
-            double promedioMedidor = 0;
+            float promedio = 0.0f;
+            float promedioMedidor = 0.0f;
 
             System.out.println("Ingrese el número de medidores");
             medidores = sc.nextInt();
@@ -64,9 +64,11 @@ public class Ej_248 {
                     System.out.println("Ingrese registro " + i + " (kWh)");
                     consumo = sc.nextInt();
                     while (consumo < 1 || consumo > 1000) {
-                        System.out.println("Dato inválido, debe estar entre 1 y 1000");
+                        System.out.println(
+                                "Dato inválido, debe estar entre 1 y 1000");
                         rechazados++;
-                        System.out.println("Ingrese registro " + i + " nuevamente");
+                        System.out.println(
+                                "Ingrese registro " + i + " nuevamente");
                         consumo = sc.nextInt();
                     }
                     validos++;
@@ -102,7 +104,8 @@ public class Ej_248 {
                         case 4:
                             muyAltos++;
                             if (consumo > 900) {
-                                System.out.println("Clasificación: Muy alto - CRÍTICO");
+                                System.out.println(
+                                        "Clasificación: Muy alto - CRÍTICO");
                             } else {
                                 System.out.println("Clasificación: Muy alto");
                             }
@@ -134,7 +137,7 @@ public class Ej_248 {
                     anterior = consumo;
                 }
 
-                promedioMedidor = totalMedidor / 5.0;
+                promedioMedidor = totalMedidor / 5f;
                 System.out.println("Resultados del medidor " + m);
                 System.out.println("Total: " + totalMedidor + " kWh");
                 System.out.println("Promedio: " + promedioMedidor + " kWh");
@@ -142,7 +145,7 @@ public class Ej_248 {
                 System.out.println("Menor: " + menorMedidor + " kWh");
             }
 
-            promedio = (double) total / validos;
+            promedio = (float) total / validos;
 
             System.out.println(" INFORME GENERAL ");
             System.out.println("Total procesado: " + total + " kWh");
@@ -167,7 +170,8 @@ public class Ej_248 {
                 System.out.println("Clasificación final: Muy alto");
             }
 
-            System.out.println("Presione 1 si quiere seguir, otro número para salir");
+            System.out.println(
+                    "Presione 1 si quiere seguir, otro número para salir");
             O = sc.nextInt();
         }
 

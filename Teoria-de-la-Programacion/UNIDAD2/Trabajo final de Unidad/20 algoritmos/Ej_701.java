@@ -1,8 +1,8 @@
 /*NIVEL DIFÍCIL
-Ejercicio 699: Sistema avanzado de Sistema hospitalario
-Una institución requiere implementar un sistema integral para administrar registros médicos de diferentes pacientes. El propósito es clasificar los registros de atención, incorporando un módulo de identificación de valores repetidos.
-El programa debe administrar múltiples grupos organizados en grupos de 40 registros. Cada grupo tendrá registros individuales y deberá almacenar información correspondiente a nivel de prioridad, expresada en puntos.
-Los valores permitidos estarán comprendidos entre 1 y 100. Se deben validar todos los datos de entrada y controlar los errores sin perder la información previamente procesada.
+Ejercicio 701: Sistema avanzado de Sistema de reservaciones hoteleras
+Una institución requiere implementar un sistema integral para administrar reservaciones de diferentes huéspedes. El propósito es administrar las reservas, incorporando un módulo de identificación de valores repetidos.
+El programa debe administrar múltiples grupos organizados en grupos de 40 registros. Cada grupo tendrá registros individuales y deberá almacenar información correspondiente a noches reservadas, expresada en noches.
+Los valores permitidos estarán comprendidos entre 1 y 30. Se deben validar todos los datos de entrada y controlar los errores sin perder la información previamente procesada.
 Diseñe un sistema de clasificación mediante condicionales simples, dobles y múltiples. Las condiciones deberán estar anidadas para determinar diferentes categorías dependiendo del resultado obtenido, el grupo al que pertenece el registro y las condiciones de operación.
 Utilice ciclos Para para recorrer todos los grupos y sus registros. Implemente un ciclo Mientras para controlar el ingreso y la validación de datos, así como un ciclo Hacer-Mientras para administrar el menú interactivo y permitir repetir operaciones hasta que el usuario decida finalizar.
 Incorpore ciclos repetitivos anidados para procesar simultáneamente los grupos y sus respectivos registros. El programa deberá detectar valores extremos, comparar resultados entre grupos, calcular acumuladores independientes, identificar registros que cumplen condiciones especiales y generar estadísticas parciales.
@@ -24,16 +24,15 @@ El sistema deberá permitir consultar nuevamente los resultados, realizar otra e
     • Organiza el código en funciones o procedimientos para separar validación, clasificación, procesamiento y generación de reportes.
     • Verifica que los ciclos tengan condiciones de terminación claras y que no existan iteraciones infinitas. */
 
-
 import java.util.Scanner;
 
-public class Ej_699 {
+public class Ej_701 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int opcion = 0;
         int procesado = 0;
-        int pacientes = 0;
-        int prioridad = 0;
+        int huespedes = 0;
+        int noches = 0;
         int anterior = 0;
         int categoria = 0;
         int total = 0;
@@ -42,24 +41,24 @@ public class Ej_699 {
         int repetidos = 0;
         int extremos = 0;
         int mayor = 1;
-        int menor = 101;
-        int bajas = 0;
+        int menor = 31;
+        int cortas = 0;
         int medias = 0;
-        int altas = 0;
-        int urgentes = 0;
-        int totalPaciente = 0;
-        int mayorPaciente = 1;
-        int menorPaciente = 101;
-        int repetidosPaciente = 0;
-        int sobreMitadPaciente = 0;
-        float promedio = 0;
-        float promedioPaciente = 0;
-        float promedioAnterior = 0;
-        float mayorPromedio = 0;
-        float menorPromedio = 101;
+        int largas = 0;
+        int extendidas = 0;
+        int totalHuesped = 0;
+        int mayorHuesped = 1;
+        int menorHuesped = 31;
+        int repetidosHuesped = 0;
+        int sobreMitadHuesped = 0;
+        float promedio = 0.0f;
+        float promedioHuesped = 0.0f;
+        float promedioAnterior = 0.0f;
+        float mayorPromedio = 0.0f;
+        float menorPromedio = 31.0f;
         int grupoMayor = 0;
         int grupoMenor = 0;
-        float porcentaje = 0;
+        float porcentaje = 0.0f;
 
         do {
             System.out.println("MENÚ PRINCIPAL");
@@ -77,60 +76,60 @@ public class Ej_699 {
                     repetidos = 0;
                     extremos = 0;
                     mayor = 1;
-                    menor = 101;
-                    bajas = 0;
+                    menor = 31;
+                    cortas = 0;
                     medias = 0;
-                    altas = 0;
-                    urgentes = 0;
+                    largas = 0;
+                    extendidas = 0;
                     promedioAnterior = 0;
                     mayorPromedio = 0;
-                    menorPromedio = 101;
+                    menorPromedio = 31;
                     grupoMayor = 0;
                     grupoMenor = 0;
 
-                    System.out.println("Ingrese el número de pacientes");
-                    pacientes = sc.nextInt();
-                    while (pacientes <= 0) {
+                    System.out.println("Ingrese el número de huéspedes");
+                    huespedes = sc.nextInt();
+                    while (huespedes <= 0) {
                         System.out.println("Número inválido, ingrese de nuevo");
-                        pacientes = sc.nextInt();
+                        huespedes = sc.nextInt();
                     }
 
-                    for (int p = 1; p <= pacientes; p++) {
-                        totalPaciente = 0;
-                        mayorPaciente = 1;
-                        menorPaciente = 101;
-                        repetidosPaciente = 0;
-                        sobreMitadPaciente = 0;
+                    for (int h = 1; h <= huespedes; h++) {
+                        totalHuesped = 0;
+                        mayorHuesped = 1;
+                        menorHuesped = 31;
+                        repetidosHuesped = 0;
+                        sobreMitadHuesped = 0;
                         anterior = 0;
-                        System.out.println("Paciente " + p);
+                        System.out.println("Huésped " + h);
 
                         for (int i = 1; i <= 5; i++) {
-                            System.out.println("Ingrese registro " + i + " (puntos de prioridad)");
-                            prioridad = sc.nextInt();
-                            while (prioridad < 1 || prioridad > 100) {
-                                System.out.println("Dato inválido, debe estar entre 1 y 100");
+                            System.out.println("Ingrese registro " + i + " (noches)");
+                            noches = sc.nextInt();
+                            while (noches < 1 || noches > 30) {
+                                System.out.println("Dato inválido, debe estar entre 1 y 30");
                                 rechazados++;
                                 System.out.println("Ingrese registro " + i + " nuevamente");
-                                prioridad = sc.nextInt();
+                                noches = sc.nextInt();
                             }
                             validos++;
 
-                            if (prioridad == anterior) {
+                            if (noches == anterior) {
                                 System.out.println("Valor repetido");
                                 repetidos++;
-                                repetidosPaciente++;
+                                repetidosHuesped++;
                             }
 
-                            if (prioridad == 1 || prioridad == 100) {
+                            if (noches == 1 || noches == 30) {
                                 System.out.println("Valor extremo");
                                 extremos++;
                             }
 
-                            if (prioridad <= 25) {
+                            if (noches <= 3) {
                                 categoria = 1;
-                            } else if (prioridad <= 50) {
+                            } else if (noches <= 7) {
                                 categoria = 2;
-                            } else if (prioridad <= 75) {
+                            } else if (noches <= 15) {
                                 categoria = 3;
                             } else {
                                 categoria = 4;
@@ -138,84 +137,84 @@ public class Ej_699 {
 
                             switch (categoria) {
                                 case 1:
-                                    System.out.println("Prioridad: Baja");
-                                    bajas++;
+                                    System.out.println("Estancia: Corta");
+                                    cortas++;
                                     break;
                                 case 2:
-                                    System.out.println("Prioridad: Media");
+                                    System.out.println("Estancia: Media");
                                     medias++;
                                     break;
                                 case 3:
-                                    System.out.println("Prioridad: Alta");
-                                    altas++;
+                                    System.out.println("Estancia: Larga");
+                                    largas++;
                                     break;
                                 case 4:
-                                    urgentes++;
-                                    if (prioridad > 90) {
-                                        System.out.println("Prioridad: Urgente - CRÍTICO");
+                                    extendidas++;
+                                    if (noches > 25) {
+                                        System.out.println("Estancia: Extendida - ESTANCIA PROLONGADA");
                                     } else {
-                                        System.out.println("Prioridad: Urgente");
+                                        System.out.println("Estancia: Extendida");
                                     }
                                     break;
                             }
 
-                            if (prioridad >= 50) {
-                                System.out.println("Requiere atención pronto");
-                                sobreMitadPaciente++;
-                                if (p > 1 && prioridad > promedioAnterior) {
+                            if (noches >= 15) {
+                                System.out.println("Aplica descuento");
+                                sobreMitadHuesped++;
+                                if (h > 1 && noches > promedioAnterior) {
                                     System.out.println("Supera el promedio del grupo anterior");
                                 }
                             } else {
-                                System.out.println("Puede esperar");
+                                System.out.println("Tarifa normal");
                             }
 
-                            totalPaciente = totalPaciente + prioridad;
-                            total = total + prioridad;
+                            totalHuesped = totalHuesped + noches;
+                            total = total + noches;
 
-                            if (prioridad > mayorPaciente) {
-                                mayorPaciente = prioridad;
+                            if (noches > mayorHuesped) {
+                                mayorHuesped = noches;
                             }
-                            if (prioridad < menorPaciente) {
-                                menorPaciente = prioridad;
+                            if (noches < menorHuesped) {
+                                menorHuesped = noches;
                             }
-                            if (prioridad > mayor) {
-                                mayor = prioridad;
+                            if (noches > mayor) {
+                                mayor = noches;
                             }
-                            if (prioridad < menor) {
-                                menor = prioridad;
+                            if (noches < menor) {
+                                menor = noches;
                             }
 
-                            anterior = prioridad;
+                            anterior = noches;
                         }
 
-                        promedioPaciente = totalPaciente / 5f;
-                        porcentaje = sobreMitadPaciente * 100f / 5;
-                        System.out.println("Resultados del paciente " + p);
-                        System.out.println("Total: " + totalPaciente + " puntos");
-                        System.out.println("Promedio: " + promedioPaciente + " puntos");
-                        System.out.println("Mayor: " + mayorPaciente + " puntos");
-                        System.out.println("Menor: " + menorPaciente + " puntos");
-                        System.out.println("Valores repetidos: " + repetidosPaciente);
-                        System.out.println("Sobre la mitad: " + sobreMitadPaciente + " (" + porcentaje + " %)");
+                        promedioHuesped = totalHuesped / 5f;
+                        porcentaje = sobreMitadHuesped * 100f / 5;
+                        System.out.println("Resultados del huésped " + h);
+                        System.out.println("Total: " + totalHuesped + " noches");
+                        System.out.println("Promedio: " + promedioHuesped + " noches");
+                        System.out.println("Mayor: " + mayorHuesped + " noches");
+                        System.out.println("Menor: " + menorHuesped + " noches");
+                        System.out.println("Valores repetidos: " + repetidosHuesped);
+                        System.out.println("Sobre la mitad: " + sobreMitadHuesped + " (" + porcentaje + " %)");
 
-                        if (p > 1) {
-                            if (promedioPaciente > promedioAnterior) {
+                        if (h > 1) {
+                            if (promedioHuesped > promedioAnterior) {
                                 System.out.println("Promedio mayor que el grupo anterior");
-                            } else if (promedioPaciente < promedioAnterior) {
+                            } else if (promedioHuesped < promedioAnterior) {
                                 System.out.println("Promedio menor que el grupo anterior");
                             } else {
                                 System.out.println("Promedio igual al grupo anterior");
                             }
                         }
-                        if (promedioPaciente > mayorPromedio) {
-                            mayorPromedio = promedioPaciente;
-                            grupoMayor = p;
+                        if (promedioHuesped > mayorPromedio) {
+                            mayorPromedio = promedioHuesped;
+                            grupoMayor = h;
                         }
-                        if (promedioPaciente < menorPromedio) {
-                            menorPromedio = promedioPaciente;
-                            grupoMenor = p;
+                        if (promedioHuesped < menorPromedio) {
+                            menorPromedio = promedioHuesped;
+                            grupoMenor = h;
                         }
-                        promedioAnterior = promedioPaciente;
+                        promedioAnterior = promedioHuesped;
                     }
                     procesado = 1;
                     break;
@@ -234,39 +233,39 @@ public class Ej_699 {
 
             if ((opcion == 1 || opcion == 2) && procesado == 1) {
                 System.out.println(" INFORME GENERAL ");
-                System.out.println("Grupos procesados: " + pacientes);
-                System.out.println("Total procesado: " + total + " puntos");
+                System.out.println("Grupos procesados: " + huespedes);
+                System.out.println("Total procesado: " + total + " noches");
                 System.out.println("Registros válidos: " + validos);
                 System.out.println("Registros rechazados: " + rechazados);
                 if (validos > 0) {
                     promedio = total / (float) validos;
                     porcentaje = rechazados * 100f / (validos + rechazados);
                     System.out.println("Porcentaje de rechazados: " + porcentaje + " %");
-                    System.out.println("Promedio: " + promedio + " puntos");
-                    System.out.println("Mayor valor: " + mayor + " puntos");
-                    System.out.println("Menor valor: " + menor + " puntos");
+                    System.out.println("Promedio: " + promedio + " noches");
+                    System.out.println("Mayor valor: " + mayor + " noches");
+                    System.out.println("Menor valor: " + menor + " noches");
                     System.out.println("Valores repetidos: " + repetidos);
                     System.out.println("Valores extremos: " + extremos);
-                    porcentaje = bajas * 100f / validos;
-                    System.out.println("Bajas: " + bajas + " (" + porcentaje + " %)");
+                    porcentaje = cortas * 100f / validos;
+                    System.out.println("Cortas: " + cortas + " (" + porcentaje + " %)");
                     porcentaje = medias * 100f / validos;
                     System.out.println("Medias: " + medias + " (" + porcentaje + " %)");
-                    porcentaje = altas * 100f / validos;
-                    System.out.println("Altas: " + altas + " (" + porcentaje + " %)");
-                    porcentaje = urgentes * 100f / validos;
-                    System.out.println("Urgentes: " + urgentes + " (" + porcentaje + " %)");
-                    if (promedio <= 25) {
-                        System.out.println("Clasificación final: Baja");
-                    } else if (promedio <= 50) {
+                    porcentaje = largas * 100f / validos;
+                    System.out.println("Largas: " + largas + " (" + porcentaje + " %)");
+                    porcentaje = extendidas * 100f / validos;
+                    System.out.println("Extendidas: " + extendidas + " (" + porcentaje + " %)");
+                    if (promedio <= 3) {
+                        System.out.println("Clasificación final: Corta");
+                    } else if (promedio <= 7) {
                         System.out.println("Clasificación final: Media");
-                    } else if (promedio <= 75) {
-                        System.out.println("Clasificación final: Alta");
+                    } else if (promedio <= 15) {
+                        System.out.println("Clasificación final: Larga");
                     } else {
-                        System.out.println("Clasificación final: Urgente");
+                        System.out.println("Clasificación final: Extendida");
                     }
-                    System.out.println("Grupo con mayor promedio: Paciente " + grupoMayor + " (" + mayorPromedio + " puntos)");
-                    System.out.println("Grupo con menor promedio: Paciente " + grupoMenor + " (" + menorPromedio + " puntos)");
-                    System.out.println("Diferencia entre grupos: " + (mayorPromedio - menorPromedio) + " puntos");
+                    System.out.println("Grupo con mayor promedio: Huésped " + grupoMayor + " (" + mayorPromedio + " noches)");
+                    System.out.println("Grupo con menor promedio: Huésped " + grupoMenor + " (" + menorPromedio + " noches)");
+                    System.out.println("Diferencia entre grupos: " + (mayorPromedio - menorPromedio) + " noches");
                 } else {
                     System.out.println("No hay registros válidos para calcular resultados");
                 }

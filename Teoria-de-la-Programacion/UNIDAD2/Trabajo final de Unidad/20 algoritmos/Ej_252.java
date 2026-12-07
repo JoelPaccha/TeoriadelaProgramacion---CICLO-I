@@ -1,8 +1,8 @@
 /*NIVEL MEDIO
-Ejercicio 249: Sistema hospitalario
-Una organización necesita desarrollar un sistema para administrar registros médicos, pertenecientes a diferentes pacientes. El programa debe clasificar los registros de atención y realizar la siguiente actividad: identificación de valores repetidos.
-El sistema deberá solicitar la cantidad de pacientes que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a nivel de prioridad, expresado en puntos.
-El algoritmo debe validar que los datos ingresados se encuentren entre 1 y 100. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
+Ejercicio 252: Control de asistencia
+Una organización necesita desarrollar un sistema para administrar registros de asistencia, pertenecientes a diferentes trabajadores. El programa debe calcular la asistencia laboral y realizar la siguiente actividad: identificación de valores repetidos.
+El sistema deberá solicitar la cantidad de trabajadores que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a horas trabajadas, expresado en horas.
+El algoritmo debe validar que los datos ingresados se encuentren entre 0 y 240. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
 Para cada registro, determine su clasificación utilizando condiciones simples, dobles y múltiples. Además, incorpore decisiones anidadas que permitan distinguir diferentes situaciones según los valores registrados.
 Utilice un ciclo Para para procesar los registros principales, un Mientras para controlar los datos válidos y un Hacer-Mientras para permitir que el usuario repita una operación cuando sea necesario.
 Implemente ciclos anidados para procesar los registros agrupados y obtener resultados parciales y generales. Al finalizar, presente un informe que incluya el total procesado, cantidad de registros válidos, cantidad de registros rechazados, promedio, mayor valor, menor valor y clasificación final.
@@ -20,157 +20,141 @@ Implemente ciclos anidados para procesar los registros agrupados y obtener resul
 
 import java.util.Scanner;
 
-public class Ej_249 {
+public class Ej_252 {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int O = 1;
-
         while (O == 1) {
-            int pacientes = 0;
-            int prioridad = 0;
-            int anterior = 0;
+            int trabajadores = 0;
+            int horas = 0;
+            int anterior = -1;
             int categoria = 0;
             int total = 0;
             int validos = 0;
             int rechazados = 0;
             int repetidos = 0;
             int mayor = 0;
-            int menor = 101;
+            int menor = 241;
             int bajas = 0;
             int medias = 0;
             int altas = 0;
-            int urgentes = 0;
-            int totalPaciente = 0;
-            int mayorPaciente = 0;
-            int menorPaciente = 101;
-            double promedio = 0;
-            double promedioPaciente = 0;
-
-            System.out.println("Ingrese el número de pacientes");
-            pacientes = sc.nextInt();
-            while (pacientes <= 0) {
+            int muyAltas = 0;
+            int totalTrabajador = 0;
+            int mayorTrabajador = 0;
+            int menorTrabajador = 241;
+            float promedio = 0.0f;
+            float promedioTrabajador = 0.0f;
+            System.out.println("Ingrese el número de trabajadores");
+            trabajadores = sc.nextInt();
+            while (trabajadores <= 0) {
                 System.out.println("Número inválido, ingrese de nuevo");
-                pacientes = sc.nextInt();
+                trabajadores = sc.nextInt();
             }
-
-            for (int p = 1; p <= pacientes; p++) {
-                totalPaciente = 0;
-                mayorPaciente = 0;
-                menorPaciente = 101;
-                anterior = 0;
-                System.out.println("Paciente " + p);
-
+            for (int t = 1; t <= trabajadores; t++) {
+                totalTrabajador = 0;
+                mayorTrabajador = 0;
+                menorTrabajador = 241;
+                anterior = -1;
+                System.out.println("Trabajador " + t);
                 for (int i = 1; i <= 5; i++) {
-                    System.out.println("Ingrese registro " + i + " (puntos de prioridad)");
-                    prioridad = sc.nextInt();
-                    while (prioridad < 1 || prioridad > 100) {
-                        System.out.println("Dato inválido, debe estar entre 1 y 100");
+                    System.out.println("Ingrese registro " + i + " (horas)");
+                    horas = sc.nextInt();
+                    while (horas < 0 || horas > 240) {
+                        System.out.println("Dato inválido, debe estar entre 0 y 240");
                         rechazados++;
                         System.out.println("Ingrese registro " + i + " nuevamente");
-                        prioridad = sc.nextInt();
+                        horas = sc.nextInt();
                     }
                     validos++;
-
-                    if (prioridad == anterior) {
+                    if (horas == anterior) {
                         System.out.println("Valor repetido");
                         repetidos++;
                     }
-
-                    if (prioridad <= 25) {
+                    if (horas <= 60) {
                         categoria = 1;
-                    } else if (prioridad <= 50) {
+                    } else if (horas <= 120) {
                         categoria = 2;
-                    } else if (prioridad <= 75) {
+                    } else if (horas <= 180) {
                         categoria = 3;
                     } else {
                         categoria = 4;
                     }
-
                     switch (categoria) {
                         case 1:
-                            System.out.println("Prioridad: Baja");
+                            System.out.println("Asistencia: Baja");
                             bajas++;
                             break;
                         case 2:
-                            System.out.println("Prioridad: Media");
+                            System.out.println("Asistencia: Media");
                             medias++;
                             break;
                         case 3:
-                            System.out.println("Prioridad: Alta");
+                            System.out.println("Asistencia: Alta");
                             altas++;
                             break;
                         case 4:
-                            urgentes++;
-                            if (prioridad > 90) {
-                                System.out.println("Prioridad: Urgente - CRÍTICO");
+                            muyAltas++;
+                            if (horas > 216) {
+                                System.out.println("Asistencia: Muy alta - SOBRECARGA");
                             } else {
-                                System.out.println("Prioridad: Urgente");
+                                System.out.println("Asistencia: Muy alta");
                             }
                             break;
                     }
-
-                    if (prioridad >= 50) {
-                        System.out.println("Requiere atención pronto");
+                    if (horas >= 120) {
+                        System.out.println("Cumple la asistencia mínima");
                     } else {
-                        System.out.println("Puede esperar");
+                        System.out.println("No cumple la asistencia mínima");
                     }
-
-                    totalPaciente = totalPaciente + prioridad;
-                    total = total + prioridad;
-
-                    if (prioridad > mayorPaciente) {
-                        mayorPaciente = prioridad;
+                    totalTrabajador = totalTrabajador + horas;
+                    total = total + horas;
+                    if (horas > mayorTrabajador) {
+                        mayorTrabajador = horas;
                     }
-                    if (prioridad < menorPaciente) {
-                        menorPaciente = prioridad;
+                    if (horas < menorTrabajador) {
+                        menorTrabajador = horas;
                     }
-                    if (prioridad > mayor) {
-                        mayor = prioridad;
+                    if (horas > mayor) {
+                        mayor = horas;
                     }
-                    if (prioridad < menor) {
-                        menor = prioridad;
+                    if (horas < menor) {
+                        menor = horas;
                     }
-
-                    anterior = prioridad;
+                    anterior = horas;
                 }
-
-                promedioPaciente = totalPaciente / 5.0;
-                System.out.println("Resultados del paciente " + p);
-                System.out.println("Total: " + totalPaciente + " puntos");
-                System.out.println("Promedio: " + promedioPaciente + " puntos");
-                System.out.println("Mayor: " + mayorPaciente + " puntos");
-                System.out.println("Menor: " + menorPaciente + " puntos");
+                promedioTrabajador = totalTrabajador / 5f;
+                System.out.println("Resultados del trabajador " + t);
+                System.out.println("Total: " + totalTrabajador + " horas");
+                System.out.println("Promedio: " + promedioTrabajador + " horas");
+                System.out.println("Mayor: " + mayorTrabajador + " horas");
+                System.out.println("Menor: " + menorTrabajador + " horas");
             }
-
-            promedio = (double) total / validos;
-
+            promedio = (float) total / validos;
             System.out.println(" INFORME GENERAL ");
-            System.out.println("Total procesado: " + total + " puntos");
+            System.out.println("Total procesado: " + total + " horas");
             System.out.println("Registros válidos: " + validos);
             System.out.println("Registros rechazados: " + rechazados);
             System.out.println("Valores repetidos: " + repetidos);
-            System.out.println("Promedio: " + promedio + " puntos");
-            System.out.println("Mayor valor: " + mayor + " puntos");
-            System.out.println("Menor valor: " + menor + " puntos");
+            System.out.println("Promedio: " + promedio + " horas");
+            System.out.println("Mayor valor: " + mayor + " horas");
+            System.out.println("Menor valor: " + menor + " horas");
             System.out.println("Bajas: " + bajas);
             System.out.println("Medias: " + medias);
             System.out.println("Altas: " + altas);
-            System.out.println("Urgentes: " + urgentes);
-
-            if (promedio <= 25) {
+            System.out.println("Muy altas: " + muyAltas);
+            if (promedio <= 60) {
                 System.out.println("Clasificación final: Baja");
-            } else if (promedio <= 50) {
+            } else if (promedio <= 120) {
                 System.out.println("Clasificación final: Media");
-            } else if (promedio <= 75) {
+            } else if (promedio <= 180) {
                 System.out.println("Clasificación final: Alta");
             } else {
-                System.out.println("Clasificación final: Urgente");
+                System.out.println("Clasificación final: Muy alta");
             }
-
             System.out.println("Presione 1 si quiere seguir, otro número para salir");
             O = sc.nextInt();
         }
-
         sc.close();
     }
 }

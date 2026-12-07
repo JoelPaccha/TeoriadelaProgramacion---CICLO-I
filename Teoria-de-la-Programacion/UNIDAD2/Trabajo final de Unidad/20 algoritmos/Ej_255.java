@@ -43,8 +43,8 @@ public class Ej_255 {
             int totalRepartidor = 0;
             int mayorRepartidor = 0;
             int menorRepartidor = 501;
-            double promedio = 0;
-            double promedioRepartidor = 0;
+            float promedio = 0.0f;
+            float promedioRepartidor = 0.0f;
             System.out.println("Ingrese el número de repartidores");
             repartidores = sc.nextInt();
             while (repartidores <= 0) {
@@ -123,14 +123,14 @@ public class Ej_255 {
                     }
                     anterior = entregas;
                 }
-                promedioRepartidor = totalRepartidor / 5.0;
+                promedioRepartidor = totalRepartidor / 5f;
                 System.out.println("Resultados del repartidor " + r);
                 System.out.println("Total: " + totalRepartidor + " paquetes");
                 System.out.println("Promedio: " + promedioRepartidor + " paquetes");
                 System.out.println("Mayor: " + mayorRepartidor + " paquetes");
                 System.out.println("Menor: " + menorRepartidor + " paquetes");
             }
-            promedio = (double) total / validos;
+            promedio = (float) total / validos;
             System.out.println(" INFORME GENERAL ");
             System.out.println("Total procesado: " + total + " paquetes");
             System.out.println("Registros válidos: " + validos);

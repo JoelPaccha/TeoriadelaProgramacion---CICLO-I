@@ -24,7 +24,6 @@ El sistema deberá permitir consultar nuevamente los resultados, realizar otra e
     • Organiza el código en funciones o procedimientos para separar validación, clasificación, procesamiento y generación de reportes.
     • Verifica que los ciclos tengan condiciones de terminación claras y que no existan iteraciones infinitas. */
 
-
 import java.util.Scanner;
 
 public class Ej_706 {
@@ -33,32 +32,32 @@ public class Ej_706 {
         int opcion = 0;
         int procesado = 0;
         int estudiantes = 0;
-        float calificacion = 0;
+        float calificacion = 0.0f;
         int categoria = 0;
-        float total = 0;
+        float total = 0.0f;
         int validos = 0;
         int rechazados = 0;
         int metas = 0;
         int noMetas = 0;
         int extremos = 0;
-        float mayor = 0;
-        float menor = 101;
+        float mayor = 0.0f;
+        float menor = 101.0f;
         int insuficientes = 0;
         int regulares = 0;
         int buenos = 0;
         int excelentes = 0;
-        float totalEstudiante = 0;
-        float mayorEstudiante = 0;
-        float menorEstudiante = 101;
+        float totalEstudiante = 0.0f;
+        float mayorEstudiante = 0.0f;
+        float menorEstudiante = 101.0f;
         int metasEstudiante = 0;
-        float promedio = 0;
-        float promedioEstudiante = 0;
-        float promedioAnterior = 0;
-        float mayorPromedio = 0;
-        float menorPromedio = 101;
+        float promedio = 0.0f;
+        float promedioEstudiante = 0.0f;
+        float promedioAnterior = 0.0f;
+        float mayorPromedio = 0.0f;
+        float menorPromedio = 101.0f;
         int grupoMayor = 0;
         int grupoMenor = 0;
-        float porcentaje = 0;
+        float porcentaje = 0.0f;
 
         do {
             System.out.println("MENÚ PRINCIPAL");

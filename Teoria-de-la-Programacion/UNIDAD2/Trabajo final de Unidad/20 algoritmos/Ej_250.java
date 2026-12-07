@@ -1,8 +1,8 @@
 /*NIVEL MEDIO
-Ejercicio 256: Sistema de calificaciones académicas
-Una organización necesita desarrollar un sistema para administrar calificaciones, pertenecientes a diferentes estudiantes. El programa debe evaluar el rendimiento académico y realizar la siguiente actividad: evaluación de metas.
-El sistema deberá solicitar la cantidad de estudiantes que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a promedio, expresado en puntos.
-El algoritmo debe validar que los datos ingresados se encuentren entre 0 y 100. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
+Ejercicio 250: Administración de torneos deportivos
+Una organización necesita desarrollar un sistema para administrar resultados, pertenecientes a diferentes participantes. El programa debe evaluar el desempeño deportivo y realizar la siguiente actividad: identificación de valores repetidos.
+El sistema deberá solicitar la cantidad de participantes que se van a procesar y posteriormente registrar grupos de 40 registros. Para cada registro deberá capturar un valor correspondiente a puntuación, expresado en puntos.
+El algoritmo debe validar que los datos ingresados se encuentren entre 0 y 500. Cuando un registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
 Para cada registro, determine su clasificación utilizando condiciones simples, dobles y múltiples. Además, incorpore decisiones anidadas que permitan distinguir diferentes situaciones según los valores registrados.
 Utilice un ciclo Para para procesar los registros principales, un Mientras para controlar los datos válidos y un Hacer-Mientras para permitir que el usuario repita una operación cuando sea necesario.
 Implemente ciclos anidados para procesar los registros agrupados y obtener resultados parciales y generales. Al finalizar, presente un informe que incluya el total procesado, cantidad de registros válidos, cantidad de registros rechazados, promedio, mayor valor, menor valor y clasificación final.
@@ -18,166 +18,143 @@ Implemente ciclos anidados para procesar los registros agrupados y obtener resul
 •	Comprueba que los acumuladores comiencen en cero y que los contadores se incrementen únicamente cuando corresponda.
 •	Al finalizar, verifica que los resultados parciales coincidan con los resultados generales. */
 
-
 import java.util.Scanner;
 
-public class Ej_256 {
+public class Ej_250 {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int O = 1;
-
         while (O == 1) {
-            int estudiantes = 0;
-            float calificacion = 0;
+            int participantes = 0;
+            int puntuacion = 0;
+            int anterior = -1;
             int categoria = 0;
-            float total = 0;
+            int total = 0;
             int validos = 0;
             int rechazados = 0;
-            int metas = 0;
-            int noMetas = 0;
-            float mayor = 0;
-            float menor = 101;
-            int insuficientes = 0;
+            int repetidos = 0;
+            int mayor = 0;
+            int menor = 501;
+            int deficientes = 0;
             int regulares = 0;
             int buenos = 0;
             int excelentes = 0;
-            float totalEstudiante = 0;
-            float mayorEstudiante = 0;
-            float menorEstudiante = 101;
-            int metasEstudiante = 0;
-            float promedio = 0;
-            float promedioEstudiante = 0;
-            float cumplimiento = 0;
-
-            System.out.println("Ingrese el número de estudiantes");
-            estudiantes = sc.nextInt();
-            while (estudiantes <= 0) {
+            int totalParticipante = 0;
+            int mayorParticipante = 0;
+            int menorParticipante = 501;
+            float promedio = 0.0f;
+            float promedioParticipante = 0.0f;
+            System.out.println("Ingrese el número de participantes");
+            participantes = sc.nextInt();
+            while (participantes <= 0) {
                 System.out.println("Número inválido, ingrese de nuevo");
-                estudiantes = sc.nextInt();
+                participantes = sc.nextInt();
             }
-
-            for (int e = 1; e <= estudiantes; e++) {
-                totalEstudiante = 0;
-                mayorEstudiante = 0;
-                menorEstudiante = 101;
-                metasEstudiante = 0;
-                System.out.println("Estudiante " + e);
-
+            for (int p = 1; p <= participantes; p++) {
+                totalParticipante = 0;
+                mayorParticipante = 0;
+                menorParticipante = 501;
+                anterior = -1;
+                System.out.println("Participante " + p);
                 for (int i = 1; i <= 5; i++) {
                     System.out.println("Ingrese registro " + i + " (puntos)");
-                    calificacion = sc.nextFloat();
-                    while (calificacion < 0 || calificacion > 100) {
-                        System.out.println("Dato inválido, debe estar entre 0 y 100");
+                    puntuacion = sc.nextInt();
+                    while (puntuacion < 0 || puntuacion > 500) {
+                        System.out.println("Dato inválido, debe estar entre 0 y 500");
                         rechazados++;
                         System.out.println("Ingrese registro " + i + " nuevamente");
-                        calificacion = sc.nextFloat();
+                        puntuacion = sc.nextInt();
                     }
                     validos++;
-
-                    if (calificacion < 40) {
-                        System.out.println("Alerta: rendimiento crítico");
+                    if (puntuacion == anterior) {
+                        System.out.println("Valor repetido");
+                        repetidos++;
                     }
-
-                    if (calificacion <= 50) {
+                    if (puntuacion <= 125) {
                         categoria = 1;
-                    } else if (calificacion <= 70) {
+                    } else if (puntuacion <= 250) {
                         categoria = 2;
-                    } else if (calificacion <= 85) {
+                    } else if (puntuacion <= 375) {
                         categoria = 3;
                     } else {
                         categoria = 4;
                     }
-
                     switch (categoria) {
                         case 1:
-                            System.out.println("Rendimiento: Insuficiente");
-                            insuficientes++;
+                            System.out.println("Desempeño: Deficiente");
+                            deficientes++;
                             break;
                         case 2:
-                            System.out.println("Rendimiento: Regular");
+                            System.out.println("Desempeño: Regular");
                             regulares++;
                             break;
                         case 3:
-                            System.out.println("Rendimiento: Bueno");
+                            System.out.println("Desempeño: Bueno");
                             buenos++;
                             break;
                         case 4:
                             excelentes++;
-                            if (calificacion > 95) {
-                                System.out.println("Rendimiento: Excelente - SOBRESALIENTE");
+                            if (puntuacion > 450) {
+                                System.out.println("Desempeño: Excelente - DESTACADO");
                             } else {
-                                System.out.println("Rendimiento: Excelente");
+                                System.out.println("Desempeño: Excelente");
                             }
                             break;
                     }
-
-                    if (calificacion >= 70) {
-                        System.out.println("Meta alcanzada");
-                        metas++;
-                        metasEstudiante++;
+                    if (puntuacion >= 250) {
+                        System.out.println("Supera la media del torneo");
                     } else {
-                        System.out.println("Meta no alcanzada");
-                        noMetas++;
+                        System.out.println("Por debajo de la media del torneo");
                     }
-
-                    totalEstudiante = totalEstudiante + calificacion;
-                    total = total + calificacion;
-
-                    if (calificacion > mayorEstudiante) {
-                        mayorEstudiante = calificacion;
+                    totalParticipante = totalParticipante + puntuacion;
+                    total = total + puntuacion;
+                    if (puntuacion > mayorParticipante) {
+                        mayorParticipante = puntuacion;
                     }
-                    if (calificacion < menorEstudiante) {
-                        menorEstudiante = calificacion;
+                    if (puntuacion < menorParticipante) {
+                        menorParticipante = puntuacion;
                     }
-                    if (calificacion > mayor) {
-                        mayor = calificacion;
+                    if (puntuacion > mayor) {
+                        mayor = puntuacion;
                     }
-                    if (calificacion < menor) {
-                        menor = calificacion;
+                    if (puntuacion < menor) {
+                        menor = puntuacion;
                     }
+                    anterior = puntuacion;
                 }
-
-                promedioEstudiante = totalEstudiante / 5;
-                System.out.println("Resultados del estudiante " + e);
-                System.out.println("Total: " + totalEstudiante + " puntos");
-                System.out.println("Promedio: " + promedioEstudiante + " puntos");
-                System.out.println("Mayor: " + mayorEstudiante + " puntos");
-                System.out.println("Menor: " + menorEstudiante + " puntos");
-                System.out.println("Metas alcanzadas: " + metasEstudiante + " de 5");
+                promedioParticipante = totalParticipante / 5f;
+                System.out.println("Resultados del participante " + p);
+                System.out.println("Total: " + totalParticipante + " puntos");
+                System.out.println("Promedio: " + promedioParticipante + " puntos");
+                System.out.println("Mayor: " + mayorParticipante + " puntos");
+                System.out.println("Menor: " + menorParticipante + " puntos");
             }
-
-            promedio = total / validos;
-            cumplimiento = metas * 100f / validos;
-
+            promedio = (float) total / validos;
             System.out.println(" INFORME GENERAL ");
             System.out.println("Total procesado: " + total + " puntos");
             System.out.println("Registros válidos: " + validos);
             System.out.println("Registros rechazados: " + rechazados);
+            System.out.println("Valores repetidos: " + repetidos);
             System.out.println("Promedio: " + promedio + " puntos");
             System.out.println("Mayor valor: " + mayor + " puntos");
             System.out.println("Menor valor: " + menor + " puntos");
-            System.out.println("Metas alcanzadas: " + metas);
-            System.out.println("Metas no alcanzadas: " + noMetas);
-            System.out.println("Cumplimiento de metas: " + cumplimiento + " %");
-            System.out.println("Insuficientes: " + insuficientes);
+            System.out.println("Deficientes: " + deficientes);
             System.out.println("Regulares: " + regulares);
             System.out.println("Buenos: " + buenos);
             System.out.println("Excelentes: " + excelentes);
-
-            if (promedio <= 50) {
-                System.out.println("Clasificación final: Insuficiente");
-            } else if (promedio <= 70) {
+            if (promedio <= 125) {
+                System.out.println("Clasificación final: Deficiente");
+            } else if (promedio <= 250) {
                 System.out.println("Clasificación final: Regular");
-            } else if (promedio <= 85) {
+            } else if (promedio <= 375) {
                 System.out.println("Clasificación final: Bueno");
             } else {
                 System.out.println("Clasificación final: Excelente");
             }
-
             System.out.println("Presione 1 si quiere seguir, otro número para salir");
             O = sc.nextInt();
         }
-
         sc.close();
     }
 }
